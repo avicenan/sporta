@@ -25,14 +25,16 @@ Route::controller(ShopController::class)->group(function () {
 // Auth
 // Guest middleware group
 Route::middleware(['guest'])->group(function () {
-    Route::controller(RegisterController::class)->group(function () {
-        Route::get('/register', 'index')->name('register');
-        Route::post('/register', 'store')->name('register.store');
-    });
-
     Route::controller(LoginController::class)->group(function () {
         Route::get('/login', 'index')->name('login');
         Route::post('/login', 'authenticate')->name('login.authenticate');
+    });
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::controller(RegisterController::class)->group(function () {
+        Route::get('/register', 'index')->name('register');
+        Route::post('/register', 'store')->name('register.store');
     });
 });
 
@@ -88,6 +90,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // buat sales route
 });
 
+Route::get('/test', function () {
+    return view('test', ['title' => 'test ja']);
+});
 
 
 // route group

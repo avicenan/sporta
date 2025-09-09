@@ -82,8 +82,9 @@
                                                 </button>
                                             @endauth
                                         </div>
-                                        <div class=""><button type="button" class="btn btn-outline-info"
-                                                data-bs-toggle="modal" data-bs-target="#product-detail-modal"
+                                        <div class="">
+                                            <button type="button" class="btn btn-outline-info" data-bs-toggle="modal"
+                                                data-bs-target="#product-detail-modal"
                                                 onclick="showDetail({{ $product }})">
                                                 <span class="material-symbols-rounded">info</span>
                                             </button>
@@ -123,91 +124,5 @@
     </div>
 
     {{-- Toast --}}
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-header text-bg-primary">
-                <strong class="me-auto">Sporta.com</strong>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
-                    aria-label="Close"></button>
-            </div>
-            <div class="toast-body">
-                Hello, world! This is a toast message.
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // document.addEventListener('DOMContentLoaded', function() {
-        //     const products = document.querySelectorAll('.product-card');
-        //     const ids = Array.from(products).map(p => p.value);
-        //     console.log(ids); // Output: ["1", "2", "3"]
-        //     const bag = JSON.parse(sessionStorage.getItem('bag')) || [];
-        //     console.log(bag);
-
-        //     // console log each item in bag
-
-        //     ids.forEach(id => {
-        //         const foundProduct = bag.find(p => p.id == id);
-        //         if (foundProduct) {
-        //             document.getElementById(`bag-button-${foundProduct.id}`).innerHTML =
-        //                 `<div class="btn-group" role="group" aria-label="Basic outlined example">
-    //                     <button type="button" class="btn btn-outline-primary"
-    //                         onclick="dropFromBag(${foundProduct})">
-    //                         <span class="material-symbols-rounded">remove</span>
-    //                     </button>
-    //                     <a class="btn text-dark fw-semibold" id="product-quantity-${foundProduct.id} }}">${foundProduct.quantity}</a>
-    //                     <button type="button" class="btn btn-outline-primary"
-    //                         onclick="addToBag(${foundProduct})">
-    //                         <span class="material-symbols-rounded">add</span>
-    //                     </button>
-    //                 </div>`;
-        //         }
-        //     })
-        // });
-
-        // function addToBag(product) {
-        //     console.log('okay');
-        //     let bag = JSON.parse(sessionStorage.getItem('bag')) || [];
-
-        //     const foundProduct = bag.find(p => p.id === product.id);
-        //     if (foundProduct) {
-        //         foundProduct.quantity++;
-        //     } else {
-        //         bag.push({
-        //             id: product.id,
-        //             name: product.name,
-        //             price: product.price,
-        //             photo: product.photo,
-        //             quantity: 1
-        //         });
-        //     }
-
-        //     sessionStorage.setItem('bag', JSON.stringify(bag));
-
-        //     // update bag count
-        //     const bagCount = document.getElementById('bag-count');
-        //     bagCount.innerHTML = bag.length;
-
-        //     console.log(bag);
-
-        // }
-
-        // function dropFromBag(product) {
-        //     let bag = JSON.parse(sessionStorage.getItem('bag')) || [];
-        //     const foundProduct = bag.find(p => p.id === product.id);
-        //     if (foundProduct) {
-        //         foundProduct.quantity--;
-        //         if (foundProduct.quantity === 0) {
-        //             bag = bag.filter(p => p.id !== product.id);
-        //         }
-        //     }
-
-        //     sessionStorage.setItem('bag', JSON.stringify(bag));
-
-        //     const bagCount = document.getElementById('bag-count');
-        //     bagCount.innerHTML = bag.length;
-
-        //     console.log(bag);
-        // }
-    </script>
+    <x-toast title="selamat berhasil" message="ini pesannya" />
 @endsection
